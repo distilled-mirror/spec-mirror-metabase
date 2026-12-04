@@ -60669,6 +60669,9 @@
                             "type": "string",
                             "format": "date-time"
                           },
+                          "can_write_entity": {
+                            "type": "boolean"
+                          },
                           "entity_id": {
                             "type": "integer"
                           },
@@ -60690,9 +60693,6 @@
                                 "type": "null"
                               }
                             ]
-                          },
-                          "can_write": {
-                            "type": "boolean"
                           },
                           "details": {
                             "type": "object",
@@ -60987,7 +60987,7 @@
                           "detected_at",
                           "entity_display_name",
                           "created_at",
-                          "can_write",
+                          "can_write_entity",
                           "collection_name",
                           "duplicate_count",
                           "details"
@@ -61210,6 +61210,9 @@
                             "type": "string",
                             "format": "date-time"
                           },
+                          "can_write_entity": {
+                            "type": "boolean"
+                          },
                           "entity_id": {
                             "type": "integer"
                           },
@@ -61228,9 +61231,6 @@
                                 "type": "null"
                               }
                             ]
-                          },
-                          "can_write": {
-                            "type": "boolean"
                           },
                           "details": {
                             "type": "object",
@@ -61473,7 +61473,7 @@
                           "detected_at",
                           "entity_display_name",
                           "created_at",
-                          "can_write",
+                          "can_write_entity",
                           "collection_name",
                           "content_count",
                           "details"
@@ -61748,6 +61748,9 @@
                             "type": "string",
                             "format": "date-time"
                           },
+                          "can_write_entity": {
+                            "type": "boolean"
+                          },
                           "entity_id": {
                             "type": "integer"
                           },
@@ -61766,9 +61769,6 @@
                                 "type": "null"
                               }
                             ]
-                          },
-                          "can_write": {
-                            "type": "boolean"
                           },
                           "duration_ms": {
                             "type": "integer"
@@ -62045,7 +62045,7 @@
                           "detected_at",
                           "entity_display_name",
                           "created_at",
-                          "can_write",
+                          "can_write_entity",
                           "collection_name",
                           "duration_ms",
                           "details"
@@ -62247,6 +62247,9 @@
                             "type": "string",
                             "format": "date-time"
                           },
+                          "can_write_entity": {
+                            "type": "boolean"
+                          },
                           "entity_id": {
                             "type": "integer"
                           },
@@ -62277,9 +62280,6 @@
                                 "type": "null"
                               }
                             ]
-                          },
-                          "can_write": {
-                            "type": "boolean"
                           },
                           "details": {
                             "type": "object",
@@ -62510,7 +62510,7 @@
                           "detected_at",
                           "entity_display_name",
                           "created_at",
-                          "can_write",
+                          "can_write_entity",
                           "collection_name",
                           "last_active_at",
                           "details"
@@ -83260,7 +83260,7 @@
       "post": {
         "operationId": "post-api-notification-unsubscribe-undo",
         "summary": "POST /api/notification/unsubscribe/undo",
-        "description": "Allow non-users to undo an unsubscribe from notifications, with the hash given through email.",
+        "description": "Restore a notification recipient using the token returned by a successful unsubscribe.",
         "parameters": [],
         "responses": {
           "2XX": {
@@ -83279,22 +83279,12 @@
               "schema": {
                 "type": "object",
                 "properties": {
-                  "email": {
+                  "undo_token": {
                     "type": "string"
-                  },
-                  "hash": {
-                    "type": "string"
-                  },
-                  "notification-handler-id": {
-                    "description": "value must be an integer greater than zero.",
-                    "type": "integer",
-                    "minimum": 1
                   }
                 },
                 "required": [
-                  "notification-handler-id",
-                  "email",
-                  "hash"
+                  "undo_token"
                 ],
                 "additionalProperties": false
               }
@@ -88833,7 +88823,7 @@
       "post": {
         "operationId": "post-api-pulse-unsubscribe-undo",
         "summary": "POST /api/pulse/unsubscribe/undo",
-        "description": "Allow non-users to undo an unsubscribe from pulses/subscriptions, with the hash given through email.",
+        "description": "Restore a pulse recipient using the token returned by a successful unsubscribe.",
         "parameters": [],
         "responses": {
           "2XX": {
@@ -88852,22 +88842,12 @@
               "schema": {
                 "type": "object",
                 "properties": {
-                  "email": {
+                  "undo_token": {
                     "type": "string"
-                  },
-                  "hash": {
-                    "type": "string"
-                  },
-                  "pulse-id": {
-                    "description": "value must be an integer greater than zero.",
-                    "type": "integer",
-                    "minimum": 1
                   }
                 },
                 "required": [
-                  "pulse-id",
-                  "email",
-                  "hash"
+                  "undo_token"
                 ],
                 "additionalProperties": false
               }
